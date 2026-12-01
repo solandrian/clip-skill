@@ -14,7 +14,7 @@ class CaptionTests(unittest.TestCase):
 
     def parse(self, content, suffix='.srt', mode='auto'):
         path = self.root / ('captions' + suffix)
-        path.write_text(content, encoding='utf-8')
+        path.write_bytes(content.encode('utf-8'))
         try:
             module = importlib.import_module('clip_skill.captions')
         except ModuleNotFoundError:

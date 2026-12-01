@@ -37,7 +37,9 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
       - name: Install FFmpeg (macOS)
         if: runner.os == 'macOS'
-        run: brew list ffmpeg || brew install ffmpeg
+        run: |
+          brew list ffmpeg-full || brew install ffmpeg-full
+          echo "$(brew --prefix ffmpeg-full)/bin" >> "$GITHUB_PATH"
       - name: Install FFmpeg (Windows)
         if: runner.os == 'Windows'
         run: choco install ffmpeg --yes --no-progress
@@ -45,5 +47,7 @@ jobs:
         run: python -m pip install .
       - name: CLI help
         run: python scripts/clip.py --help
+      - name: Check render dependencies
+        run: python scripts/clip.py doctor
       - name: Tests
         run: python -m unittest discover -s tests -v

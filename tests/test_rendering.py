@@ -18,7 +18,7 @@ class RenderingTests(unittest.TestCase):
         if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
             raise unittest.SkipTest("FFmpeg and ffprobe required for integration tests")
         cls.scratch = tempfile.TemporaryDirectory(prefix="clip-render-tests-")
-        cls.root = Path(cls.scratch.name)
+        cls.root = Path(cls.scratch.name).resolve()
         punctuation = ": [x]; comma," if os.name != "nt" else " [x]; comma,"
         cls.source = cls.root / ("source 'é space" + punctuation + ".mp4")
         cls.silent = cls.root / "silent.mp4"
@@ -41,7 +41,7 @@ class RenderingTests(unittest.TestCase):
 
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="case-", dir=self.root)
-        self.work = Path(self.temp.name)
+        self.work = Path(self.temp.name).resolve()
         self.addCleanup(self.temp.cleanup)
 
     def module(self):

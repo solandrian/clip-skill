@@ -29,6 +29,8 @@ Use that explicit interpreter for the remaining commands. The `-I` installation 
 
 If a font is missing, pass `--font` with a local TrueType/OpenType font. Fonts are not bundled. A font may not cover emoji or every script; review output rather than claiming universal text support.
 
+On macOS, Homebrew's minimal `ffmpeg` formula may omit `drawtext`. If `doctor` reports it missing, install the official `ffmpeg-full` formula with `brew install ffmpeg-full`, put `$(brew --prefix ffmpeg-full)/bin` first on PATH, and rerun `doctor`. The full formula is keg-only; installing it alone does not replace another FFmpeg already on PATH. See [Homebrew ffmpeg-full](https://formulae.brew.sh/formula/ffmpeg-full).
+
 ## Install as an Agent Skill
 
 Keep the **entire `clip-skill` directory**, including `clip_skill/`, `scripts/`, `references/` and `examples/`. Copying only SKILL.md does not copy the executable implementation.
