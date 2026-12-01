@@ -1,0 +1,25 @@
+{
+  "survey_notes": "ILLUSTRATIVE DATA for a synthetic 8-second fixture, not a real editorial survey. Replace every candidate with evidence from the actual source. Only transcript review is represented.",
+  "candidates": [
+    {
+      "id": "moment-01",
+      "rank": 1,
+      "start": 0.5,
+      "end": 3.5,
+      "title": "Contoh premis dan payoff pertama",
+      "hook": "KELIHATANNYA MUDAH...",
+      "reason": "CONTOH: premis langsung, konteks mandiri, payoff selesai sebelum akhir. Ini bukan penilaian atas sumber nyata.",
+      "review": {"basis": ["transcript"], "visual": "not_performed", "audio": "not_performed"}
+    },
+    {
+      "id": "moment-02",
+      "rank": 2,
+      "start": 4.0,
+      "end": 7.5,
+      "title": "Contoh momen kedua",
+      "hook": "TERNYATA ADA CARA LAIN",
+      "reason": "CONTOH: alternatif berbeda; batas waktu hanya untuk fixture 8 detik dan harus diganti untuk sumber sesungguhnya.",
+      "review": {"basis": ["transcript"], "visual": "not_performed", "audio": "not_performed"}
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clip-skill"
+version = "0.1.0"
+description = "Provider-neutral, user-selected video clipping workflow for AI agents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["Pillow>=10"]
+
+[project.optional-dependencies]
+youtube = ["yt-dlp[default]>=2025.1.1"]
+
+[project.scripts]
+clip-skill = "clip_skill.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["clip_skill*"]

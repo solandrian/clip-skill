@@ -1,0 +1,6 @@
+include README.md SKILL.md AGENTS.md TESTING.md LICENSE
+recursive-include tests *.py
+recursive-include references *.md
+recursive-include examples *.json *.vtt
+recursive-include schemas *.json
+recursive-include scripts *.py

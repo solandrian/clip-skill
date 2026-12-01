@@ -1,0 +1,36 @@
+# Local environments, credentials and build products
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*cookie*.txt
+*cookie*.json
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+.DS_Store
+Thumbs.db
+
+# Runtime projects and all source/generated media: never publish by accident
+projects/
+workspace/
+renders/
+inputs/
+private-test-results/
+*.mp4
+*.mkv
+*.mov
+*.webm
+*.avi
+*.wav
+*.mp3
+*.m4a
+*.opus
+*.part
+*.ytdl

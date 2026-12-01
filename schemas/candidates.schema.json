@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Clip Skill editorial survey import",
+  "type": "object",
+  "required": [
+    "survey_notes",
+    "candidates"
+  ],
+  "properties": {
+    "survey_notes": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Actual survey scope, evidence, and limitations. Never claim a review that did not occur."
+    },
+    "candidates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/candidate"
+      }
+    }
+  },
+  "$defs": {
+    "time": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Finite source seconds; runtime rejects NaN and infinity."
+    },
+    "candidate": {
+      "type": "object",
+      "required": [
+        "id",
+        "rank",
+        "start",
+        "end",
+        "title",
+        "hook",
+        "reason",
+        "review"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "start": {
+          "$ref": "#/$defs/time"
+        },
+        "end": {
+          "$ref": "#/$defs/time"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hook": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "review": {
+          "type": "object",
+          "required": [
+            "basis",
+            "visual",
+            "audio"
+          ],
+          "properties": {
+            "basis": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "visual": {
+              "type": "string",
+              "minLength": 1
+            },
+            "audio": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "$comment": "Runtime additionally checks contiguous ranks, unique IDs, finite times, end > start, and bounds against probed source duration. This schema is not a substitute for runtime validation."
+}
